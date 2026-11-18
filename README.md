@@ -165,5 +165,4 @@ Full rationale in [`docs/research/technology-selection.md`](docs/research/techno
 ---
 
 ## License
-
 MIT. See [LICENSE](LICENSE).
