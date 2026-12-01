@@ -55,7 +55,7 @@ We evaluated 4 chunking strategies on our golden dataset:
 3. Semantic chunking (embedding distance variance thresholding)
 4. Structure-aware chunking (Markdown/HTML hierarchy headers + semantic fallback)
 
-Fixed and sliding chunking arbitrarily split sentences, tables, and parent-child conceptual hierarchies across chunk boundaries, separating context from questions and degrading retrieval recall. Structure-aware chunking preserves document semantic units (sections, sub-headings, tables) while enforcing token limits (256–512 tokens via `tiktoken`) with SHA-256 deduplication. Structure-aware chunking won with **88.6% Recall@5** vs 71.4% for fixed-token. See [`evals/reports/chunking_comparison.md`](../../evals/reports/chunking_comparison.md) and [`src/ingestion/chunking.py`](../../src/ingestion/chunking.py).
+Fixed and sliding chunking arbitrarily split sentences, tables, and parent-child conceptual hierarchies across chunk boundaries, separating context from questions and degrading retrieval recall. Structure-aware chunking preserves document semantic units (sections, sub-headings, tables) while enforcing token limits (256–512 tokens via `tiktoken`) with SHA-256 deduplication. The four strategies are implemented and selectable ([`get_chunker`](../../src/ingestion/chunking.py)); structure-aware is the ingestion default. What the committed evaluation artifacts actually measure is whole-pipeline baselines: naive (fixed-token + dense-only) Recall@k 0.886 vs hybrid 0.943 vs hybrid+reranked 0.943 on the golden set ([`evals/reports/comparison.md`](../../evals/reports/comparison.md), mock provider). An isolated chunking-strategy comparison is **not measured** in the committed artifacts — say so if asked, and point at the baseline table instead.
 
 ---
 
