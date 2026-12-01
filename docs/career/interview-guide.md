@@ -13,7 +13,7 @@ Vector search handles semantic similarity (paraphrases, conceptual overlap) but 
 
 Conversely, lexical search (PostgreSQL Full-Text Search with `pg_trgm` and English stemming) captures exact tokens and acronyms but fails when users use synonyms (e.g., searching for *"remote work policy"* fails when the policy document is titled *"telecommuting guidelines"*). 
 
-Hybrid retrieval combines dense vector search (`pgvector` cosine similarity with BGE-m3) and sparse lexical search (`ts_rank_cd` over GIN-indexed `tsvector`), fused via **Reciprocal Rank Fusion (RRF)**:
+On the committed 50-row golden set (deterministic mock provider) the measured chain is: lexical-only Recall@k 0.486 → hybrid 0.943, MRR 0.486 → 0.900 (`evals/reports/comparison.md`); dense-only and naive sit at 0.886 — the point of the hybrid is the lexical tail: exact identifiers (`ERR_CONN_RESET_403`) and acronyms where dense-only loses. Hybrid combines dense vector search (`pgvector` cosine similarity with BGE-m3) and sparse lexical search (`ts_rank_cd` over GIN-indexed `tsvector`), fused via **Reciprocal Rank Fusion (RRF)**:
 
 $$RRF(d) = \sum_{m \in M} \frac{1}{k + r_m(d)}$$
 
