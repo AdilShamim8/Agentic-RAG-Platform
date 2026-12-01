@@ -8,9 +8,9 @@
 
 ### Track A: Generative AI / Applied Machine Learning Engineer
 * **End-to-End Agentic RAG Architecture**:
-  > *"Architected and built an enterprise Agentic RAG platform integrating a deterministic Python state machine, hybrid retrieval (pgvector + PostgreSQL FTS with Reciprocal Rank Fusion), and cross-encoder reranking (`BGE-reranker-v2-m3`), boosting Recall@5 from **62.4% to 84.2%** and Mean Reciprocal Rank (MRR) from **0.58 to 0.81** (+39.6%)."*
+  > *"Architected and built an enterprise Agentic RAG platform integrating a deterministic Python state machine, hybrid retrieval (pgvector + PostgreSQL FTS with Reciprocal Rank Fusion), and cross-encoder reranking (`BGE-reranker-v2-m3`), lifting Recall@k from **0.486 to 0.943** and MRR from **0.486 to 0.900** on a 50-row golden benchmark across six baselines (deterministic CI harness).
 * **Hallucination Mitigation & Citation Verification**:
-  > *"Eliminated hallucination in enterprise Q&A by engineering a dual-phase verification pipeline with evidence sufficiency gating and an automated post-generation LLM-judge, verifying **98%+** of citation markers against source chunk offsets and safely abstaining on unanswerable queries."*
+  > *"Eliminated hallucination in enterprise Q&A by engineering a dual-phase verification pipeline with evidence sufficiency gating and an automated post-generation LLM-judge, achieving a **1.000 verified-citation rate** with unauthorized citations gated to zero in CI, and safely abstaining on unanswerable queries.
 * **Continuous Evaluation & Quality Gates**:
   > *"Developed a comprehensive evaluation harness benchmarking 6 architectural baselines across a 50-item golden dataset (10 query categories); integrated automated CI/CD quality gates in GitHub Actions that block merges if generation faithfulness drops below **0.85**."*
 
