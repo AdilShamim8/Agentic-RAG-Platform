@@ -381,3 +381,24 @@ carry their label in-sentence.
 The kit's job is not to impress — it is to survive the moment someone
 opens the artifact. A number you cannot regenerate is a liability, and
 docs rot exactly like code unless something fails CI.
+
+---
+
+## 2026-11-30 — Reference docs that cannot lie
+
+### Problems
+Hand-written reference pages drift silently: renamed ADRs, moved modules,
+and env vars claimed but never read. The interview kit audit earlier in
+this series proved the failure mode is real, not theoretical.
+
+### Fix
+The references are now generated from the thing they describe (grep the
+source, parse the Makefile, import the enum) AND guard-tested: a unit
+test fails when the page and the tree disagree. The two audit scripts
+(doc links, career claims) run in the lint CI job and in
+validate_release.sh.
+
+### Lessons learned
+A reference page without a guard is a future broken link with extra
+steps. Generation without a test still drifts when someone edits the
+generated file by hand — the test is what makes it stick.
