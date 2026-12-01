@@ -10,7 +10,7 @@ readme = "README.md"
 license = {file = "LICENSE"}
 requires-python = ">=3.11"
 authors = [
-    {name = "Your Name", email = "you@example.com"}
+    {name = "Adil Shamim", email = "157037615+AdilShamim8@users.noreply.github.com"}
 ]
 keywords = ["rag", "agentic", "retrieval", "llm", "production"]
 classifiers = [
@@ -97,10 +97,10 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/your-org/agentic-rag-platform"
-Repository = "https://github.com/your-org/agentic-rag-platform"
-Documentation = "https://github.com/your-org/agentic-rag-platform/tree/main/docs"
-Issues = "https://github.com/your-org/agentic-rag-platform/issues"
+Homepage = "https://github.com/AdilShamim8/Agentic-RAG-Platform"
+Repository = "https://github.com/AdilShamim8/Agentic-RAG-Platform"
+Documentation = "https://github.com/AdilShamim8/Agentic-RAG-Platform/tree/main/docs"
+Issues = "https://github.com/AdilShamim8/Agentic-RAG-Platform/issues"
 
 [tool.setuptools.packages.find]
 where = ["."]
