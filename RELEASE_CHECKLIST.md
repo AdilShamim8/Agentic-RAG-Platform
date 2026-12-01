@@ -10,6 +10,14 @@
 | Solves a real problem (organizational knowledge Q&A) | PASS   | docs/product/product-requirements.md             |       |
 | UX is usable (chat + citations + memory)             | PASS   | apps/web/src/app/page.tsx                        |       |
 
+## Documentation integrity
+
+| Requirement | Status | Evidence | Notes |
+| --- | --- | --- | --- |
+| Every relative markdown link resolves | PASS | `make doc-links` (scripts/check_doc_links.py) | 20 links fixed in the 2026-11-30 audit |
+| Career-kit numbers equal eval artifacts | PASS | `make career-check` (scripts/check_career_claims.py) | machine-checked in CI |
+| Reference docs equal the source | PASS | tests/unit/test_references_*.py | guard-tested |
+
 ## Architecture
 
 | Requirement                                | Status | Evidence                                       | Notes |
