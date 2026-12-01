@@ -39,7 +39,7 @@ A serious, portfolio-grade Agentic RAG system designed to be defensible in a sen
 
 ```bash
 # 1. Clone and enter
-git clone <your-repo-url> agentic-rag-platform
+git clone https://github.com/AdilShamim8/Agentic-RAG-Platform.git agentic-rag-platform
 cd agentic-rag-platform
 
 # 2. Copy and fill in environment
