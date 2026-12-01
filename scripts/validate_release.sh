@@ -31,6 +31,10 @@ check_dir() {
     fi
 }
 
+echo "=== Documentation integrity ==="
+python scripts/check_doc_links.py || FAIL=1
+python scripts/check_career_claims.py || FAIL=1
+
 echo "=== Required top-level files ==="
 check_file README.md
 check_file QUICKSTART.md
