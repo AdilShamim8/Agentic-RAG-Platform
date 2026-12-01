@@ -28,11 +28,11 @@
 
 ### Track C: Security, Platform & Reliability Engineer
 * **Multi-Layered Prompt Injection Defenses**:
-  > *"Engineered a 5-layer defense-in-depth security perimeter combining sub-millisecond regex pattern filtering, zero-temperature LLM-judge intent classification, `<retrieved_document>` XML isolation, output sanitization, and Pydantic tool schema validation, neutralizing **100% of 10 known adversarial jailbreak patterns**."*
+  > *"Engineered a 5-layer defense-in-depth security perimeter combining sub-millisecond regex pattern filtering, zero-temperature LLM-judge intent classification, `<retrieved_document>` XML isolation, output sanitization, and Pydantic tool schema validation, flagging all **10 known injection-pattern classes by construction** with a judge layer behind them.*
 * **Production Observability & Telemetry**:
   > *"Instrumented end-to-end distributed tracing and cost monitoring using OpenTelemetry and Langfuse; integrated Prometheus metrics for query latency percentiles (p50/p95/p99) and token consumption with automated PII and API key redaction filters."*
 * **Deterministic Agent Loop Protection**:
-  > *"Implemented a custom agent orchestrator with cryptographic SHA-256 canonical argument hashing for cycle detection, bounding multi-hop reasoning under hard limits (`max_steps=8`, `max_tool_calls=10`, `timeout=30s`) to guarantee **0% runaway execution**."*
+  > *"Implemented a custom agent orchestrator with cryptographic SHA-256 canonical argument hashing for cycle detection, bounding multi-hop reasoning under hard limits (`max_steps=8`, `max_tool_calls=10`, `timeout=30s`) with sha256 argument-hash loop detection — measured unexpected-failure rate **0.040**, zero loops in every committed run.*
 
 ---
 
