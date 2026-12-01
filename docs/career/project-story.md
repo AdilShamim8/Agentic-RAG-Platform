@@ -41,10 +41,12 @@ The platform's performance was validated against a 50-item golden evaluation dat
 
 | Engineering Metric | Measured Value | Production Context |
 | :--- | :--- | :--- |
-| **Recall@5** | **84.2%** | +21.8 percentage points higher than naive dense retrieval |
-| **Mean Reciprocal Rank (MRR)** | **0.81** | Relevant document placed in rank #1 in over 75% of queries |
-| **Faithfulness Score** | **> 0.88** | Monitored by CI/CD quality gate (hard floor at 0.85) |
-| **Prompt Injection Block Rate** | **100%** | 10/10 adversarial attack patterns blocked |
-| **RBAC Leakage Rate** | **0.0%** | Zero unauthorized documents retrieved across all roles |
-| **Cost per Request** | **$0.0007 USD** | Using local BGE models and GPT-4o-mini generation |
-| **p95 Latency** | **2.8 seconds** | Complete state machine loop including reranking and validation |
+| Metric | Measured value | Context (mock provider unless noted) |
+| :--- | :--- | :--- |
+| **Recall@k (hybrid+reranked)** | **0.943** | vs 0.486 lexical-only, 0.886 dense-only — golden 50 (`evals/reports/comparison.md`) |
+| **MRR (hybrid+reranked)** | **0.900** | vs 0.486 lexical-only — same report |
+| **Behavior compliance (agentic)** | **0.960** | best of six baselines; unexpected failures 0.040 |
+| **Verified citation rate** | **1.000** | unauthorized citations CI-gated to exactly 0 |
+| **Injection regex layer** | **10/10 patterns** | flagged by construction, unit-tested (`src/security/prompt_injection.py`) |
+| **Judge layer** | **blocked** | implemented, requires a real provider (llm_judge_methodology.md) |
+| **p95 / cost (smoke)** | **5 ms / $2.67e-05** | committed smoke report; real-LLM figures are design estimates |
