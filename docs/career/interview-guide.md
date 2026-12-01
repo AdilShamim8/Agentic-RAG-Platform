@@ -203,5 +203,5 @@ This guarantees 100% access isolation, zero trace leakage, and optimal top-$K$ r
 1. **File-Based Versioned Prompts**: All prompts reside in versioned directories (`prompts/v1/`, `prompts/v2/`).
 2. **Environment Variable Configuration**: Active prompt versions and model providers are selected via dynamic YAML configs (`configs/prod/config.yaml`).
 3. **Hot-Reloading**: Configuration changes reload without container restarts or database schema migrations.
-4. **Automated CI Regression Gates**: Any PR modifying a prompt must run the 10-item CI smoke evaluation suite. If faithfulness drops below 0.85 or citation coverage falls below 90%, the build fails automatically.
+4. **Automated CI Regression Gates**: Any PR modifying a prompt must run the 10-item CI smoke evaluation suite. The actual CI gate (`.github/workflows/ci.yml`, eval-smoke job, all thresholds env-overridable): behavior compliance ≥ 0.90, pattern faithfulness ≥ 0.60, Recall@k ≥ 0.80, unexpected failures ≤ 0.05, and unauthorized citations == 0 — a missing metric fails the gate rather than passing vacuously.
 
