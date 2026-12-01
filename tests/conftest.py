@@ -41,3 +41,27 @@ async def _fresh_db_engine():
         finally:
             db._engine = None
             db._session_maker = None
+
+
+def db_reachable(url: str | None = None) -> bool:
+    """True if the configured Postgres answers a TCP probe within 1 second.
+
+    Suites that require the seeded stack use this to SKIP with a reason
+    instead of degrading into misleading failures: a run without services
+    once reported "60% unexpected failures" — an environment gap
+    masquerading as a product regression. In CI the stack is always up,
+    so these skips never fire there.
+    """
+    import os
+    import socket
+    from urllib.parse import urlparse
+
+    raw = url or os.environ.get("DATABASE_URL", "")
+    parsed = urlparse(raw)
+    host = parsed.hostname or "localhost"
+    port = parsed.port or 5432
+    try:
+        with socket.create_connection((host, port), timeout=1.0):
+            return True
+    except OSError:
+        return False
