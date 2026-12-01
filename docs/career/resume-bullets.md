@@ -39,7 +39,7 @@
 ## 2. Executive Single-Bullet Summaries (For General Software Engineering Roles)
 
 1. **Option 1 (Full-Stack / Systems Focus)**:
-   > *"Designed and deployed an enterprise Agentic RAG platform in Python/FastAPI and Next.js 14, combining PostgreSQL pgvector and FTS via Reciprocal Rank Fusion, BGE cross-encoder reranking, pre-retrieval SQL RBAC, and automated CI faithfulness quality gates (>0.85 floor) at $0.0007/query."*
+   > *"Designed and deployed an enterprise Agentic RAG platform in Python/FastAPI and Next.js 14, combining PostgreSQL pgvector and FTS via Reciprocal Rank Fusion, cross-encoder reranking, pre-retrieval SQL RBAC, and CI quality gates (behavior ≥0.90, Recall@k ≥0.80, unauthorized citations = 0), with Recall@k measured 0.486→0.943 across six baselines.*
 
 2. **Option 2 (AI / Retrieval Focus)**:
-   > *"Engineered production Agentic RAG system with custom state machine orchestration, hybrid RRF retrieval, and post-generation citation validation, improving Recall@5 from 62.4% to 84.2% and blocking 100% of prompt injection attacks across an evaluated 50-item benchmark."*
+   > *"Engineered production Agentic RAG system with custom state machine orchestration, hybrid RRF retrieval, and post-generation citation validation, lifting Recall@k from 0.486 to 0.943 across an evaluated 50-item, six-benchmark harness, with a 10-pattern injection regex layer and pre-retrieval RBAC gated to zero unauthorized citations.*
