@@ -14,6 +14,13 @@ import sys
 
 import pytest
 
+from tests.conftest import db_reachable
+
+pytestmark = pytest.mark.skipif(
+    not db_reachable(),
+    reason="requires the seeded stack: make up && make migrate && make seed && make seed-fixtures",
+)
+
 
 def _run_eval(dataset: str, baselines: str) -> dict:
     import json
