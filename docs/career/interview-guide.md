@@ -17,7 +17,7 @@ Hybrid retrieval combines dense vector search (`pgvector` cosine similarity with
 
 $$RRF(d) = \sum_{m \in M} \frac{1}{k + r_m(d)}$$
 
-Where $k = 60$, $M = \{\text{dense}, \text{lexical}\}$, and $r_m(d)$ is the 1-based rank of document $d$ in method $m$. See [ADR-002](../decisions/0002-hybrid-retrieval.md) and [`src/retrieval/hybrid.py`](../../src/retrieval/hybrid.py).
+Where $k = 60$, $M = \{\text{dense}, \text{lexical}\}$, and $r_m(d)$ is the 1-based rank of document $d$ in method $m$. See [ADR-002](../decisions/ADR-002-hybrid-retrieval.md) and [`src/retrieval/hybrid.py`](../../src/retrieval/hybrid.py).
 
 ---
 
@@ -42,7 +42,7 @@ Because cross-encoders are computationally expensive (~340ms p95 on CPU for 50 p
 1. **Stage 1 (Retrieval)**: Rapidly retrieve 50 candidates via parallelized dense + lexical FTS (<50ms).
 2. **Stage 2 (Reranking)**: Cross-encoder scores and reranks the top 50 down to the top 5 highest-fidelity chunks.
 
-This yielded a +21.8% jump in Recall@5 (62.4% -> 84.2%) and MRR increase from 0.58 to 0.81. See [ADR-003](../decisions/0003-cross-encoder-reranking.md) and [`src/reranking/cross_encoder.py`](../../src/reranking/cross_encoder.py).
+This yielded a +21.8% jump in Recall@5 (62.4% -> 84.2%) and MRR increase from 0.58 to 0.81. See [ADR-003](../decisions/ADR-003-reranking.md) and [`src/reranking/cross_encoder.py`](../../src/reranking/cross_encoder.py).
 
 ---
 
@@ -186,7 +186,7 @@ Pre-retrieval filtering executes the authorization check in PostgreSQL `WHERE` c
 ```sql
 WHERE rag.access_matches(d.access_policy, :user_role, :user_projects, :user_id)
 ```
-This guarantees 100% access isolation, zero trace leakage, and optimal top-$K$ recall. See [ADR-008](../decisions/0008-rbac-security.md).
+This guarantees 100% access isolation, zero trace leakage, and optimal top-$K$ recall. See [ADR-008](../decisions/ADR-008-rbac-strategy.md).
 
 ---
 
