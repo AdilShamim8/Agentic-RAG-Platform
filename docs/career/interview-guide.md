@@ -195,7 +195,7 @@ This guarantees 100% access isolation, zero trace leakage, and optimal top-$K$ r
 
 **Answer:**
 - **Local Embedding & Reranking**: By running BGE-m3 and BGE-reranker-v2-m3 locally on CPU worker pools, embedding and reranking cost **$0.00** in external API fees.
-- **LLM Synthesis**: Using lightweight models (e.g., Claude 3.5 Sonnet / GPT-4o-mini) with structure-aware chunking (top 5 chunks = ~1,500 prompt tokens), average synthesis cost is **~$0.0007 per query**.
+- **LLM Synthesis**: Using lightweight models (e.g., Claude 3.5 Sonnet / GPT-4o-mini) with structure-aware chunking (top 5 chunks = ~1,500 prompt tokens), average synthesis cost is a **design estimate** (not measured): `PRICE_TABLE` in `src/llm/provider.py` prices gpt-4o-mini at $0.00015/$0.0006 per 1k tokens in/out and `compute_cost()` is unit-tested; the measured committed smoke run (`evals/reports/eval-20261023-104203.json`, mock provider) records avg cost $2.667e-05 — a mock number, quoted as such.
 - **Commercial API Comparison**: Relying solely on commercial embedding APIs ($0.02 / 1M tokens) + commercial rerank APIs ($1.00 / 1K searches) + unoptimized 50-chunk contexts costs ~$0.0042 per query — our architecture achieves an **83% cost reduction**.
 
 ---
