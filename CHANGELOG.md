@@ -57,3 +57,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.1.0] - YYYY-MM-DD
 - Initial project skeleton.
+
+
+---
+
+## [Unreleased] — 2026-11-30 interview-selection + hardening series
+
+### Fixed
+- Career kit re-anchored: every quoted number now equals a committed
+  artifact (six-baseline table, mock provider, labeled); unbacked
+  numbers retired (84.2%, 62.4%, $0.0007, 2.8s, tenant_id claims).
+- 20 broken markdown links across 5 docs (renamed ADRs, moved modules,
+  a report that never existed).
+- Multi-tenancy answer told the truth: single-tenant today; design path
+  labeled as design.
+- CI-gate thresholds quoted correctly in the guide (behavior/pattern/
+  recall/unexpected/unauthorized, fail-closed on missing metrics).
+
+### Added
+- Interview-selection kit: measured-numbers, evidence map, question
+  bank, STAR stories, behavioral map, deep-dive + whiteboard scripts,
+  interviewer-role variants, honest-limits, failure stories,
+  code-reading tour, live-demo script, elevator pitches.
+- `scripts/check_doc_links.py` + `scripts/check_career_claims.py`,
+  both unit-tested.
+- Edge-case unit-test series across retrieval/agents/security/memory/
+  evaluation/ingestion/core modules.
