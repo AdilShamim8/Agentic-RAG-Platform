@@ -41,7 +41,7 @@ def parse_comparison(path: Path) -> dict[str, dict[str, float]]:
     """Parse evals/reports/comparison.md baseline summary into {baseline: {metric: value}}."""
     rows: dict[str, dict[str, float]] = {}
     for line in path.read_text(encoding="utf-8").splitlines():
-        m = re.match(r"^\|(baseline_\w+)\s*\|", line)
+        m = re.match(r"^\|\s*(baseline_\w+)\s*\|", line)
         if not m:
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
@@ -67,7 +67,7 @@ def check_measured_numbers(comparison: dict[str, dict[str, float]]) -> list[str]
     doc = ROOT / "docs" / "career" / "measured-numbers.md"
     problems: list[str] = []
     for line in doc.read_text(encoding="utf-8").splitlines():
-        m = re.match(r"^\|(baseline_\w+)\s*\|", line)
+        m = re.match(r"^\|\s*(baseline_\w+)\s*\|", line)
         if not m:
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
