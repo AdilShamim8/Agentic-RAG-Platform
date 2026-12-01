@@ -85,14 +85,11 @@ Fixed and sliding chunking arbitrarily split sentences, tables, and parent-child
 ### Q: How do you achieve multi-tenancy and data isolation?
 
 **Answer:**
-Multi-tenancy is enforced at three distinct layers:
-1. **Data Layer**: Every document and chunk record contains a mandatory `tenant_id` column with foreign key constraints.
-2. **Pre-Retrieval SQL Filtering**: RBAC queries enforce `tenant_id = :current_tenant` in the SQL `WHERE` clause prior to vector similarity calculation:
-   ```sql
-   WHERE d.tenant_id = :tenant_id 
-     AND rag.access_matches(d.access_policy, :user_role, :user_projects, :user_id)
-   ```
-3. **Cache Isolation**: Redis cache keys are strictly namespaced: `tenant:{tenant_id}:user:{user_id}:query_hash`. Cross-tenant data leakage is mathematically impossible at the retrieval layer (0% RBAC leakage verified in adversarial testing).
+Honest answer first: **this platform is single-tenant** — there is no `tenant_id` column anywhere in the schema (grep it). What IS enforced, pre-retrieval and in SQL:
+```sql
+WHERE rag.access_matches(d.access_policy, :user_role, :user_projects, :user_id)
+```
+— role/project/user document policies via `rag.access_matches` (`alembic/versions/0002_access_matches_function.py`, ADR-008), with unauthorized citations gated to zero in CI. The multi-tenant design path (mandatory `tenant_id` column + the predicate above + namespaced cache keys) is a sketch, not a claim — see `question-bank.md` for how to whiteboard it as a design question.
 
 ---
 
