@@ -168,6 +168,15 @@ make db-reset
 | Citations appear but text is `[1] [2]`   | Citation parser issue; check `docker compose logs api`         |
 | Langfuse shows no traces                 | Verify `LANGFUSE_SECRET` matches in both `api` and `langfuse`  |
 
+## Docs integrity gates
+
+```bash
+make doc-links       # every relative markdown link resolves
+make career-check    # career-kit numbers == eval artifacts
+```
+
+Both run in CI; both caught real rot in this repo's history (20 broken links; unbacked headline numbers).
+
 ## Next steps
 
 - Read [STEP_BY_STEP_GUIDE.md](STEP_BY_STEP_GUIDE.md) to understand how each piece was built.
