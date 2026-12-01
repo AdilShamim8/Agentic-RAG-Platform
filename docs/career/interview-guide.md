@@ -42,7 +42,7 @@ Because cross-encoders are computationally expensive (~340ms p95 on CPU for 50 p
 1. **Stage 1 (Retrieval)**: Rapidly retrieve 50 candidates via parallelized dense + lexical FTS (<50ms).
 2. **Stage 2 (Reranking)**: Cross-encoder scores and reranks the top 50 down to the top 5 highest-fidelity chunks.
 
-This yielded a +21.8% jump in Recall@5 (62.4% -> 84.2%) and MRR increase from 0.58 to 0.81. See [ADR-003](../decisions/ADR-003-reranking.md) and [`src/reranking/cross_encoder.py`](../../src/reranking/cross_encoder.py).
+Measured honesty: on the committed golden set the reranker runs in deterministic test-passthrough mode, so hybrid and hybrid+reranked measure identically (Recall@k 0.943, MRR 0.900 — `evals/reports/comparison.md`). The +21.8pp-style lift this question usually fishes for is NOT in the artifacts: say the mechanism, show the identical-row fact, and describe what a real-model rerank study would measure (blocked in CI: no model downloads — `docs/reviews/test_matrix.md` §14). See [ADR-003](../decisions/ADR-003-reranking.md) and [`src/reranking/cross_encoder.py`](../../src/reranking/cross_encoder.py).
 
 ---
 
