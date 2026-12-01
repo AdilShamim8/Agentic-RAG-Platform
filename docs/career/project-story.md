@@ -14,10 +14,10 @@ I documented technology selection through 8 formal Architecture Decision Records
 
 ### Paragraph 3: Measured Results & Impact
 The platform's performance was validated against a 50-item golden evaluation dataset across 6 benchmark baselines:
-- **Retrieval Accuracy**: Hybrid retrieval with RRF increased Recall@5 from **62.4%** (dense-only) to **78.6%**, and cross-encoder reranking boosted it to **84.2%**, increasing Mean Reciprocal Rank (MRR) from **0.58 to 0.81 (+39.6%)**.
-- **Agent Reasoning**: The multi-step planner decomposes complex multi-hop queries into 2–4 targeted sub-queries, terminating with 100% success under a 30-second global timeout with zero infinite loops thanks to a SHA-256 argument hash detector.
-- **Security Defenses**: Pre-retrieval SQL RBAC with `rag.access_matches` blocked unauthorized access in **100%** of security test cases, and a 5-layer prompt injection defense successfully neutralized all 10 known adversarial jailbreak patterns.
-- **Economics & Latency**: The complete pipeline executes at **~$0.0007 per query** with a p95 end-to-end latency under **2.8 seconds**. The evaluation harness is wired into CI as an automated quality gate that blocks builds if generation faithfulness drops below **0.85**.
+- **Retrieval Accuracy (measured, mock provider, golden 50)**: hybrid RRF lifted Recall@k from **0.486 (lexical-only) to 0.943**, MRR from **0.486 to 0.900** (`evals/reports/comparison.md`); dense-only measured 0.886 — the hybrid win is the lexical tail (exact codes/acronyms).
+- **Agent Reasoning**: The multi-step planner decomposes complex multi-hop queries into bounded sub-plans (`max_steps=4` per plan by default); measured behavior compliance **0.960** with the lowest unexpected-failure rate (**0.040**) of all six baselines, under hard caps (8 steps / 10 tool calls / 30 s) with sha256 argument-hash loop detection (`src/agents/state.py`).
+- **Security Defenses**: pre-retrieval SQL RBAC via `rag.access_matches` with **zero unauthorized citations in every committed eval report** (CI-gated to exactly 0), and a defense stack whose regex layer flags all 10 known injection patterns by construction (unit-tested) with a judge layer behind it.
+- **Economics & Latency (measured, mock provider)**: the committed smoke run records p95 **5 ms** and avg cost **$2.67e-05** (`evals/reports/eval-20261023-104203.json`); real-pipeline economics are a **design estimate** from the unit-tested `PRICE_TABLE` — never quoted as a measurement. The evaluation harness is wired into CI as an automated quality gate (behavior ≥ 0.90, Recall@k ≥ 0.80, unauthorized citations = 0; missing metrics fail the gate).
 
 ---
 
