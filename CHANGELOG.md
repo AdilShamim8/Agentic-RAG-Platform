@@ -83,3 +83,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   both unit-tested.
 - Edge-case unit-test series across retrieval/agents/security/memory/
   evaluation/ingestion/core modules.
+
+---
+
+## [Unreleased] — 2026-11-30 production hardening (ops series)
+
+### Added
+- Community/ops: CODEOWNERS, dependabot (proposals only), PR checklist,
+  issue templates (bug/feature/security) with the no-blank config.
+- docs/references/: env-vars (generated from source), make-targets,
+  failure-states, api-endpoints, prompts-catalog, baselines — all
+  guard-tested against the tree.
+- CI: the lint job now runs the doc-links and career-claims gates.
+- Make: `doc-links` + `career-check` targets; validate_release.sh runs
+  both before any release ZIP.
+
+### Fixed
+- pyproject identity (author/URLs) and the quickstart clone URL.
+- 20 broken markdown links across 5 docs (renamed ADRs, moved modules,
+  a report that never existed).
