@@ -15,7 +15,9 @@ See [QUICKSTART.md](QUICKSTART.md) for local setup.
    ```bash
    make lint
    make test
-   make eval-smoke
+   make doc-links
+   make career-check
+   make eval-smoke   # requires the stack
    ```
 5. **Open a PR** with a clear description. CI must pass.
 6. **Address review feedback**.
