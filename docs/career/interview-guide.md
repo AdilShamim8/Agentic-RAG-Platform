@@ -168,7 +168,7 @@ Indirect prompt injection occurs when an untrusted third-party document contains
 
 We implement **5 layers of defense-in-depth**:
 1. **Pre-Ingestion / Pre-Query Regex Scanner**: Scans for 10 high-risk patterns (`ignore previous instructions`, `system prompt:`, `system override:`, `eval\(`, etc.).
-2. **Adversarial Classifier LLM-Judge**: Evaluates query and document payloads for deceptive framing ([`prompts/v1/adversarial_classifier.md`](../../prompts/v1/adversarial_classifier.md)).
+2. **Adversarial Classifier LLM-Judge**: Evaluates query and document payloads for deceptive framing ([`INJECTION_CLASSIFIER_PROMPT` in src/security/prompt_injection.py](../../src/security/prompt_injection.py) — prompts/v1/ carries the system, safety, and intent-classification prompts; the injection classifier lives with the guard).
 3. **XML Tag Isolation**: Retrieved text is encapsulated in `<retrieved_document>` blocks. The system prompt instructs the model that contents inside these tags represent untrusted passive data and must never be interpreted as operational instructions.
 4. **Pydantic Tool Parameter Bounds**: Tool calls enforce strict schema validation (e.g., `top_k: conint(ge=1, le=50)`), preventing model exploitation from extracting unbounded data.
 5. **Output Sanitizer & Leakage Detector**: Scans generated output before streaming to ensure no system instructions or unauthorized tokens are leaked.
