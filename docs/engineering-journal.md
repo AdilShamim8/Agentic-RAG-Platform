@@ -359,3 +359,25 @@ Complete documentation suite fully synchronized with codebase; 100% passing CI/C
 ### Lessons learned
 Static site generators like Jekyll parse `&#123;&#123;` and `&#125;&#125;` as template tags even inside code snippets. Using HTML entities for literal braces in documentation completely avoids parser crashes.
 
+
+---
+
+## 2026-11-30 — The career-kit audit: docs need tests too
+
+### Problems
+The interview-selection kit quoted numbers no artifact could back:
+Recall@5 84.2%/MRR 0.81/$0.0007/p95 2.8s/tenant_id columns — none
+existed in the repo. A repo-wide link audit found 20 broken markdown
+links across 5 docs. The regression suite degraded silently without
+services (a misleading "60% unexpected failures" instead of a skip).
+
+### Fix
+Every number re-anchored to evals/reports/comparison.md (mock provider,
+labeled), checkers added (doc links + career claims) and wired as tests;
+regression/security suites get environment probes. Design estimates now
+carry their label in-sentence.
+
+### Lessons learned
+The kit's job is not to impress — it is to survive the moment someone
+opens the artifact. A number you cannot regenerate is a liability, and
+docs rot exactly like code unless something fails CI.
