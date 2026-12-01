@@ -190,6 +190,18 @@ docker-push: ## Push images to registry (requires REGISTRY env var)
 validate-release: ## Validate the release (checks required files, no secrets)
 	./scripts/validate_release.sh
 
+doc-links: ## Verify every relative markdown link resolves
+	python scripts/check_doc_links.py
+
+career-check: ## Verify career-kit numbers equal the eval artifacts
+	python scripts/check_career_claims.py
+
+doc-links: ## Verify every relative markdown link resolves
+	python scripts/check_doc_links.py
+
+career-check: ## Verify career-kit numbers equal the eval artifacts
+	python scripts/check_career_claims.py
+
 release: validate-release ## Build the release ZIP
 	./scripts/build_release.sh
 
