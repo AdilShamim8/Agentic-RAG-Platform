@@ -18,11 +18,11 @@
 
 ### Track B: Backend & Distributed Systems Engineer
 * **Unified PostgreSQL & Vector Storage (Zero-Drift Architecture)**:
-  > *"Consolidated relational document metadata, inverted full-text search indexes (`tsvector`), and 1024-dimensional vector embeddings (`pgvector`) into a unified PostgreSQL engine, eliminating dual-store synchronization lag and distributed cache drift across 100,000+ chunks."*
+  > *"Consolidated relational document metadata, inverted full-text search indexes (`tsvector`), and 1024-dimensional vector embeddings (`pgvector`) into a unified PostgreSQL engine, eliminating dual-store synchronization lag by design (one ACID store for metadata, FTS index, and vectors).
 * **Pre-Retrieval SQL Role-Based Access Control (RBAC)**:
-  > *"Engineered pre-retrieval security controls via native PostgreSQL functions (`rag.access_matches`), enforcing fine-grained user, role, and project boundaries directly within the query `WHERE` clause to achieve **0.0% data leakage** across role privilege levels."*
+  > *"Engineered pre-retrieval security controls via native PostgreSQL functions (`rag.access_matches`), enforcing fine-grained user, role, and project boundaries directly within the query `WHERE` clause so that **every committed eval report shows zero unauthorized citations** (CI-gated to exactly 0).
 * **Latency & Cost Optimization**:
-  > *"Achieved **p95 end-to-end latency of 2.8s** at **$0.0007 per query** by parallelizing dense and lexical search via `asyncio.gather`, running local FP16 transformer inference for BGE embeddings/reranking, and utilizing GPT-4o-mini for structured generation."*
+  > *"Measured smoke p95 of **5 ms** (deterministic provider) with real-LLM economics as a unit-tested price-model design estimate by parallelizing dense and lexical search via `asyncio.gather`, running local FP16 transformer inference for BGE embeddings/reranking, and utilizing GPT-4o-mini for structured generation."*
 
 ---
 
