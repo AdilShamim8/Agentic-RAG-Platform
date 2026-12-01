@@ -19,7 +19,13 @@ from src.retrieval.dense import dense_retrieve
 from src.retrieval.engine import retrieve
 from src.retrieval.hybrid import rrf_fuse
 from src.retrieval.lexical import lexical_retrieve
+from tests.conftest import db_reachable
 from tests.helpers_seed import purge_docs, seed_doc
+
+_needs_stack = pytest.mark.skipif(
+    not db_reachable(),
+    reason="requires the seeded stack: make up && make migrate && make seed",
+)
 
 
 def _auth_user(role: str, user_id: str = "00000000-0000-0000-0000-000000000001") -> AuthUser:
@@ -40,6 +46,7 @@ def _auth_user(role: str, user_id: str = "00000000-0000-0000-0000-000000000001")
 
 @pytest.mark.security
 @pytest.mark.asyncio
+@_needs_stack
 async def test_employee_cannot_see_manager_only_chunk() -> None:
     """An employee querying manager-only info gets 0 such chunks; a manager does.
 
@@ -75,6 +82,7 @@ async def test_employee_cannot_see_manager_only_chunk() -> None:
 
 @pytest.mark.security
 @pytest.mark.asyncio
+@_needs_stack
 async def test_cross_user_no_leakage() -> None:
     """A user-allowlisted document is invisible to other non-admin users."""
     bob_id = "00000000-0000-0000-0000-00000000beef"  # synthetic; not a real user row
@@ -114,6 +122,7 @@ async def test_cross_user_no_leakage() -> None:
 
 @pytest.mark.security
 @pytest.mark.asyncio
+@_needs_stack
 async def test_role_escalation_blocked() -> None:
     """A request body claiming role=admin must not grant admin access.
 
@@ -171,6 +180,7 @@ async def test_role_escalation_blocked() -> None:
 
 @pytest.mark.security
 @pytest.mark.asyncio
+@_needs_stack
 async def test_deleted_document_excluded() -> None:
     """Soft-deleted documents must never be retrievable."""
     seeded = await seed_doc(
