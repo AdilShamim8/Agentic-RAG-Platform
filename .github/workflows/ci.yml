@@ -19,6 +19,10 @@ jobs:
       - run: ruff check src tests apps scripts evals
       - run: black --check src tests apps scripts evals
       - run: mypy src
+      - name: Doc links (every relative markdown link resolves)
+        run: python scripts/check_doc_links.py
+      - name: Career claims (kit numbers == eval artifacts)
+        run: python scripts/check_career_claims.py
 
   unit-tests:
     runs-on: ubuntu-latest
