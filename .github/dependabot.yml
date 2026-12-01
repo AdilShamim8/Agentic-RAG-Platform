@@ -1,0 +1,17 @@
+# Dependency updates are PROPOSALS, not auto-merges: this project has a
+# heavy, deliberate dependency set (single-store Postgres, local models)
+# and any change walks through the CI quality gates.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "npm"
+    directory: "/apps/web"
+    schedule:
+      interval: "weekly"
