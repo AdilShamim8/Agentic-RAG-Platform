@@ -61,6 +61,8 @@ open http://localhost:8000/docs  # FastAPI docs
 
 See **[QUICKSTART.md](QUICKSTART.md)** for the full walkthrough and **[STEP_BY_STEP_GUIDE.md](STEP_BY_STEP_GUIDE.md)** for the complete 14-day build guide.
 
+Also in the repo: **[docs/references/](docs/references/)** (generated-from-source reference pages, guard-tested) and **[docs/career/README.md](docs/career/README.md)** (the interview kit — every number machine-checked against the eval artifacts by `make career-check`).
+
 ---
 
 ## Architecture (one-paragraph version)
