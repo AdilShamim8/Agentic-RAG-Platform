@@ -166,3 +166,13 @@ Full rationale in [`docs/research/technology-selection.md`](docs/research/techno
 
 ## License
 MIT. See [LICENSE](LICENSE).
+
+---
+
+## Interview kit
+
+Preparing for interviews with this repo? Start at
+[`docs/career/README.md`](docs/career/README.md) — measured numbers, an
+evidence map, question bank, STAR stories, and walkthroughs. Every
+number there is machine-checked against the eval artifacts
+(`scripts/check_career_claims.py`).
