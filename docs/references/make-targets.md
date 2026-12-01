@@ -44,5 +44,7 @@ from the targets that exist (a unit test enforces it).
 | `make docker-build` | Build all Docker images |
 | `make docker-push` | Push images to registry (requires REGISTRY env var) |
 | `make validate-release` | Validate the release (checks required files, no secrets) |
+| `make doc-links` | Verify every relative markdown link resolves |
+| `make career-check` | Verify career-kit numbers equal the eval artifacts |
 | `make release` | Build the release ZIP |
 | `make clean` | Remove build artifacts and caches |
