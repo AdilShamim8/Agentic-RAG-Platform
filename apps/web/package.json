@@ -25,7 +25,7 @@
     "remark-gfm": "4.0.0"
   },
   "devDependencies": {
-    "@types/node": "20.16.5",
+    "@types/node": "26.6.12",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "typescript": "7.0.2",
