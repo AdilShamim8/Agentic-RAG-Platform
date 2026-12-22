@@ -28,7 +28,6 @@ from httpx import ASGITransport, AsyncClient
 
 from apps.api.app.core.db import session_scope
 from apps.api.app.main import app
-from src.retrieval.engine import retrieve
 
 pytestmark = pytest.mark.integration
 
@@ -123,14 +122,13 @@ async def test_document_lifecycle_create_update_delete() -> None:
         assert created["lexical"] > 0, "new content must be lexical-searchable"
 
         # stable content hash recorded (dedup key)
-        from apps.api.app.models.document import Document
         from sqlalchemy import select
+
+        from apps.api.app.models.document import Document
 
         async with session_scope() as session:
             row = (
-                await session.execute(
-                    select(Document).where(Document.id == uuid.UUID(document_id))
-                )
+                await session.execute(select(Document).where(Document.id == uuid.UUID(document_id)))
             ).scalar_one()
             assert row.content_hash, "content hash must be recorded at ingest"
             content_hash_v1 = row.content_hash
@@ -148,15 +146,15 @@ async def test_document_lifecycle_create_update_delete() -> None:
         # the new version is a new row (versioning) or same row version>=2
         async with session_scope() as session:
             rows = (
-                await session.execute(
-                    select(Document).where(Document.title == TITLE)
-                )
-            ).scalars().all()
+                (await session.execute(select(Document).where(Document.title == TITLE)))
+                .scalars()
+                .all()
+            )
             versions = sorted(r.version for r in rows)
             assert versions[-1] >= 2, f"expected version bump, got {versions}"
-            assert any(r.content_hash != content_hash_v1 for r in rows), (
-                "changed content must produce a new content hash"
-            )
+            assert any(
+                r.content_hash != content_hash_v1 for r in rows
+            ), "changed content must produce a new content hash"
 
         # ---- DELETE -------------------------------------------------------
         response = await client.delete(
@@ -177,9 +175,7 @@ async def test_document_lifecycle_create_update_delete() -> None:
         user = _auth_user_for_retrieval()
         async with session_scope() as session:
             visible = await list_documents(user=user, session=session, limit=100, offset=0)
-            assert all(item.title != TITLE for item in visible), (
-                "deleted document still listed"
-            )
+            assert all(item.title != TITLE for item in visible), "deleted document still listed"
 
 
 @pytest.mark.asyncio
@@ -198,8 +194,9 @@ async def test_ingest_identical_content_dedup_no_second_copy() -> None:
         first = await _ingest(client, token, content, title)
         second = await _ingest(client, token, content, title)
 
-        from apps.api.app.models.document import Document
         from sqlalchemy import func, select
+
+        from apps.api.app.models.document import Document
 
         async with session_scope() as session:
             count = (

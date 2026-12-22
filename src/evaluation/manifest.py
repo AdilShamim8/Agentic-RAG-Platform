@@ -124,9 +124,7 @@ def build_run_manifest(
 
     dataset_path = Path(dataset)
     dataset_digest = (
-        hashlib.sha256(dataset_path.read_bytes()).hexdigest()
-        if dataset_path.is_file()
-        else ""
+        hashlib.sha256(dataset_path.read_bytes()).hexdigest() if dataset_path.is_file() else ""
     )
     prompts = _prompt_versions()
     prompts_fingerprint = (
@@ -134,9 +132,7 @@ def build_run_manifest(
         if prompts
         else ""
     )
-    experiment_id = (
-        f"exp-{datetime.now(UTC).strftime('%Y%m%d-%H%M%S')}-{uuid.uuid4().hex[:6]}"
-    )
+    experiment_id = f"exp-{datetime.now(UTC).strftime('%Y%m%d-%H%M%S')}-{uuid.uuid4().hex[:6]}"
 
     manifest = RunManifest(
         experiment_id=experiment_id,

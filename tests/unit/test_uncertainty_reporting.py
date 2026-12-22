@@ -18,9 +18,9 @@ def test_wilson_matches_two_independent_derivations():
 
     def quadratic(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
         p = k / n
-        A = 1 + z * z / n
-        B = -(2 * p + z * z / n)
-        C = p * p
+        A = 1 + z * z / n  # noqa: N806 - quadratic coefficients, standard naming
+        B = -(2 * p + z * z / n)  # noqa: N806
+        C = p * p  # noqa: N806
         disc = math.sqrt(B * B - 4 * A * C)
         return ((-B - disc) / (2 * A), (-B + disc) / (2 * A))
 

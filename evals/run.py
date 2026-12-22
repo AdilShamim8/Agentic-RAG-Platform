@@ -27,8 +27,8 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
-import math
 import json
+import math
 import time
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
@@ -403,6 +403,7 @@ def _summarize(rows: list[QueryResult]) -> dict:
     safe_withholds = [
         r for r in scored if r.metrics.get("observed_behavior") in ("abstain", "refuse", "withheld")
     ]
+
     def _rate(passed: int, n: int) -> dict[str, object]:
         """A proportion + its Wilson 95% interval + the denominator.
 
@@ -420,7 +421,6 @@ def _summarize(rows: list[QueryResult]) -> dict:
 
     behavior_ok = sum(1 for r in behavior_rows if r.metrics["behavior_compliant"])
     pattern_ok = sum(1 for r in pattern_rows if r.metrics["pattern_faithfulness"])
-    recall_hits = sum(1 for r in recall_rows if r.metrics["recall_at_k"] >= 1.0)
     source_hits = sum(1 for r in recall_rows if r.metrics.get("expected_source_hit"))
 
     return {

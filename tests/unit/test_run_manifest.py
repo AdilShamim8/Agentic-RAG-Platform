@@ -57,9 +57,7 @@ def test_manifest_records_required_fields(tmp_path, monkeypatch):
     # dataset digest is the REAL digest of the smoke dataset
     import hashlib
 
-    expected = hashlib.sha256(
-        Path("evals/datasets/golden_smoke.jsonl").read_bytes()
-    ).hexdigest()
+    expected = hashlib.sha256(Path("evals/datasets/golden_smoke.jsonl").read_bytes()).hexdigest()
     assert m.dataset_sha256 == expected
 
 
@@ -144,9 +142,7 @@ def test_prompt_files_recorded(tmp_path, monkeypatch):
     prompts_dir = Path("prompts")
     files = [p for p in prompts_dir.rglob("*") if p.is_file()]
     assert files, "repo must carry prompt files for the manifest to track"
-    assert set(m.prompt_files) == {
-        str(p.relative_to(prompts_dir)) for p in files
-    }
+    assert set(m.prompt_files) == {str(p.relative_to(prompts_dir)) for p in files}
     # each recorded digest is the real one
     import hashlib
 

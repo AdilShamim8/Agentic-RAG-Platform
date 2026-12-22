@@ -48,6 +48,7 @@ def parse_comparison(path: Path) -> dict[str, dict[str, float]]:
         if len(cells) < 8:
             continue
         name = cells[0]
+
         # Cells may carry provenance after the value: "0.960 (n=50, 95% CI [0.865, 0.989])".
         # The leading float is the measured value the career kit asserts against.
         def _num(cell: str) -> float:

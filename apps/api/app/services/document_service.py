@@ -203,9 +203,7 @@ async def ingest_bytes(
         prior.updated_at = datetime.now(UTC)
         # Remove the old chunks so no stale text remains retrievable; the
         # version history row (content hash chain) preserves provenance.
-        await session.execute(
-            delete(DocumentChunk).where(DocumentChunk.document_id == prior.id)
-        )
+        await session.execute(delete(DocumentChunk).where(DocumentChunk.document_id == prior.id))
         inserted = await index_chunks(document=prior, chunks=chunks, session=session)
         if inserted == 0:
             raise HTTPException(status_code=500, detail="Indexing produced no chunks")
