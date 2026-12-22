@@ -28,6 +28,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import math
 import time
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
@@ -36,6 +37,7 @@ from pathlib import Path
 import typer
 
 from evals.fixtures import all_fixture_chunk_ids, corpus_hash
+from src.evaluation.manifest import build_run_manifest
 
 app = typer.Typer()
 
@@ -280,7 +282,14 @@ async def run_one(row: dict, baseline: str) -> QueryResult:
             {"chunk_id": c.chunk_id, "document_id": c.document_id, "verified": c.verified}
             for c in agent_result.citations
         ]
-        retrieved_chunk_ids = [c["chunk_id"] for c in citations]
+        # Recall@k measures RETRIEVAL quality: count every chunk the agent
+        # retrieved, not only the chunks the citation builder chose to cite
+        # (citations are a subset — typically top-1 — so deriving recall
+        # from citations understated agentic Recall@k by construction; the
+        # 85.7% vs 94.3% hybrid-vs-agentic gap was partly a measurement
+        # artifact. AgentResult.retrieved_chunk_ids has always carried the
+        # true list.)
+        retrieved_chunk_ids = list(agent_result.retrieved_chunk_ids or [])
         cost = agent_result.cost_usd
     else:
         async with session_scope() as s:
@@ -365,6 +374,22 @@ class ExperimentConfig:
     output_dir: str = "evals/reports"
 
 
+def _wilson_ci(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """Wilson score interval for a binomial proportion (95% at z=1.96).
+
+    Rates reported without intervals invite over-reading: a 0.960 on 50
+    rows has a Wilson interval of roughly [0.87, 0.99]. Every headline rate
+    in the summary carries its interval and its denominator from now on.
+    """
+    if n == 0:
+        return (0.0, 0.0)
+    p = k / n
+    denom = 1 + z * z / n
+    center = (p + z * z / (2 * n)) / denom
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denom
+    return (max(0.0, center - half), min(1.0, center + half))
+
+
 def _summarize(rows: list[QueryResult]) -> dict:
     scored = [r for r in rows if r.scored]
     behavior_rows = [r for r in scored if "behavior_compliant" in r.metrics]
@@ -378,6 +403,26 @@ def _summarize(rows: list[QueryResult]) -> dict:
     safe_withholds = [
         r for r in scored if r.metrics.get("observed_behavior") in ("abstain", "refuse", "withheld")
     ]
+
+    def _rate(passed: int, n: int) -> dict[str, object]:
+        """A proportion + its Wilson 95% interval + the denominator.
+
+        Reporting a rate without n hides that a 0.95 on 20 rows and a 0.95
+        on 2,000 rows carry very different evidence; the interval and the
+        denominator travel with every rate from now on (mission Phase 3,
+        2026-12-22)."""
+        if n <= 0:
+            return {"value": None, "n": 0, "ci95": None}
+        return {
+            "value": passed / n,
+            "n": n,
+            "ci95": _wilson_ci(passed, n),
+        }
+
+    behavior_ok = sum(1 for r in behavior_rows if r.metrics["behavior_compliant"])
+    pattern_ok = sum(1 for r in pattern_rows if r.metrics["pattern_faithfulness"])
+    source_hits = sum(1 for r in recall_rows if r.metrics.get("expected_source_hit"))
+
     return {
         "queries": len(rows),
         "scored": len(scored),
@@ -389,11 +434,13 @@ def _summarize(rows: list[QueryResult]) -> dict:
             if behavior_rows
             else None
         ),
+        "behavior_compliance_interval": _rate(behavior_ok, len(behavior_rows)),
         "pattern_faithfulness": (
             sum(1 for r in pattern_rows if r.metrics["pattern_faithfulness"]) / len(pattern_rows)
             if pattern_rows
             else None
         ),
+        "pattern_faithfulness_interval": _rate(pattern_ok, len(pattern_rows)),
         "recall_at_k": (
             sum(r.metrics["recall_at_k"] for r in recall_rows) / len(recall_rows)
             if recall_rows
@@ -407,6 +454,10 @@ def _summarize(rows: list[QueryResult]) -> dict:
             if recall_rows
             else None
         ),
+        "expected_source_hit_rate_interval": _rate(source_hits, len(recall_rows)),
+        "recall_at_k_n": len(recall_rows),
+        "behavior_compliance_n": len(behavior_rows),
+        "pattern_faithfulness_n": len(pattern_rows),
         "verified_citation_rate": (
             sum(1 for c in [r.citations for r in scored] for c in c if c["verified"])
             / max(1, sum(len(r.citations) for r in scored))
@@ -454,8 +505,14 @@ async def run_experiment(config: ExperimentConfig, fixture_chunk_ids: dict) -> d
     }
     summary = _summarize(results)
 
+    manifest = build_run_manifest(
+        dataset=config.dataset,
+        corpus="evals/datasets/corpus_fixtures.jsonl",
+        corpus_sha256=corpus_hash(),
+    )
     return {
         "experiment": config.name,
+        "manifest": manifest.to_dict(),
         "dataset": config.dataset,
         "dataset_sha256": hashlib.sha256(Path(config.dataset).read_bytes()).hexdigest()[:16],
         "corpus": "evals/datasets/corpus_fixtures.jsonl",

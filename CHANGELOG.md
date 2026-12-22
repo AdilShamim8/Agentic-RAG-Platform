@@ -1,5 +1,49 @@
 # Changelog
 
+## [Unreleased] — research-backed hardening mission (2026-12-22)
+
+Branch `feat/research-backed-rag-hardening` (10 commits). Baseline: main @ 13b1ff0a.
+
+### Fixed
+
+- **Agentic Recall@k was measured from citations, not retrieval** — 0.857 was
+  a measurement artifact; true value 0.943 (hybrid parity). Row-level
+  evidence: all 3 "missed" chunks were retrieved but uncited (rank 2).
+- **Stale-index exposure on re-ingest**: changed content for an existing
+  title created a second document while the old chunks stayed fully
+  searchable. Same-title re-ingest now supersedes (version bump, chunk
+  replacement, version record, audit). Enforced by lifecycle + dedup tests.
+- **Test-env poisoning**: three config tests leaked a throwaway
+  DATABASE_URL into the whole pytest process.
+- **make validate-release failed on fresh clones**: scripts missing the
+  executable bit; `infra/` documented in README but absent — both fixed.
+
+### Added
+
+- **Run manifests**: every eval report embeds experiment_id, provider_mode,
+  embedding/reranker/LLM identities, dataset+corpus digests, prompts
+  fingerprint, git state, and a config fingerprint.
+- **Uncertainty**: Wilson 95% intervals + denominators on every headline
+  rate, in the summary and comparison table.
+- The **mission gap matrix** and the **retrieval research report**
+  (docs/audits/MISSION_GAP_MATRIX.md, docs/research/retrieval-analysis.md),
+  including the hybrid==hybrid_reranked explanation (test-passthrough
+  identity) written into every regenerated comparison.md.
+
+### Numbers (mock mode, golden set)
+
+Agentic behavior 0.960 (unchanged; real edge), Recall@k 0.857 → **0.943**,
+MRR → 0.900, unexpected failures 0.040. Suite 393 → **404**. `make lint`
+green (ruff+black+mypy 64 files). doc-links / career-claims / validate-release
+all green.
+
+### Blocked (honest)
+
+Real cross-encoder reranker measurement (FlagEmbedding/torch not
+installable in the sandbox); real-provider LLM-judge runs (no authorized
+credentials). Both labeled *not executed* in the artifacts.
+
+
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),

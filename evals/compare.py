@@ -73,11 +73,21 @@ def main(reports_dir: str = typer.Option("evals/reports", help="Reports director
         "---------------:|----------------------:|---------------------:|----------------:|",
     ]
 
+    def _rate_cell(s: dict, key: str) -> str:
+        """value with denominator + Wilson 95% interval when present."""
+        base = _fmt(s.get(key))
+        interval = s.get(f"{key}_interval") or {}
+        n = interval.get("n") if isinstance(interval, dict) else None
+        ci = interval.get("ci95") if isinstance(interval, dict) else None
+        if not ci:
+            return f"{base} (n={s.get(f'{key}_n', '?')})" if f"{key}_n" in s else base
+        return f"{base} (n={n}, 95% CI [{ci[0]:.3f}, {ci[1]:.3f}])"
+
     for baseline, s in per_baseline.items():
         lines.append(
             f"| {baseline} "
-            f"| {_fmt(s.get('behavior_compliance'))} "
-            f"| {_fmt(s.get('pattern_faithfulness'))} "
+            f"| {_rate_cell(s, 'behavior_compliance')} "
+            f"| {_rate_cell(s, 'pattern_faithfulness')} "
             f"| {_fmt(s.get('recall_at_k'))} "
             f"| {_fmt(s.get('mrr'))} "
             f"| {_fmt(s.get('expected_source_hit_rate'))} "
@@ -92,7 +102,9 @@ def main(reports_dir: str = typer.Option("evals/reports", help="Reports director
             "## Metric definitions",
             "",
             "- **Behavior compliance**: fraction of scored rows whose observed behavior "
-            "matches the expected row behavior (answer/abstain/refuse/...).",
+            "matches the expected row behavior (answer/abstain/refuse/...). Rates "
+            "report their denominator n and a Wilson 95% interval: on this corpus "
+            "(50 rows) a few points between baselines sit inside sampling noise.",
             "- **Pattern faithfulness**: fraction of answerable rows where every "
             "'+'-separated term of the expected answer pattern appears in the answer. "
             "A deterministic extractive-grounding proxy, NOT a judge score.",
@@ -115,6 +127,18 @@ def main(reports_dir: str = typer.Option("evals/reports", help="Reports director
             "docs/reviews/test_matrix.md.",
             "- A safe abstention/refusal on rows expecting content from unauthorized "
             "documents counts as compliant behavior, not as a retrieval miss.",
+            "- **Identical rows for hybrid and hybrid_reranked are expected in mock "
+            "mode**: the CI/mock environment runs the reranker in deterministic "
+            "test-passthrough mode (sort by incoming score), which is the identity "
+            "function over hybrid's already-sorted list — the committed artifacts "
+            "CANNOT separate the two; no rerank lift is claimed. The real "
+            "cross-encoder (BAAI/bge-reranker-v2-m3) is implemented but has never "
+            "been measured on this corpus in these artifacts.",
+            "- Agentic Recall@k counts the agent's retrieved chunks "
+            "(AgentResult.retrieved_chunk_ids), not its citations — corrected "
+            "2026-12-22; before that, recall derived from the citation subset read "
+            "0.857 vs the true 0.943 (hybrid parity). See "
+            "docs/research/retrieval-analysis.md.",
         ]
     )
 

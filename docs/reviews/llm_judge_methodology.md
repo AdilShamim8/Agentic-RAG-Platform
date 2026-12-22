@@ -88,6 +88,10 @@ provider (deterministic embedder + deterministic mock LLM).
 
 ## 6. Gates (CI, `make eval-smoke`)
 
+(2026-12-22 correction: recall_at_k was re-measured at 0.943 — the eval
+previously derived agentic recall from *citations* rather than the
+retrieved-chunk list, understating it; see docs/career/measured-numbers.md.)
+
 Thresholds are tied to the measured fixed baseline with margins; they are
 floors, not targets, and missing metrics FAIL the gate (never silently
 skip):
@@ -96,7 +100,7 @@ skip):
 |---|---|---|
 | behavior_compliance | >= 0.90 | 0.959 |
 | pattern_faithfulness | >= 0.60 | 0.686 |
-| recall_at_k | >= 0.80 | 0.857 |
+| recall_at_k | >= 0.80 | 0.943 |
 | unexpected_failure_rate | <= 0.05 | 0.041 |
 | unauthorized_citations | == 0 | 0 |
 | smoke latency | < 30s/query | p95 = 4ms |

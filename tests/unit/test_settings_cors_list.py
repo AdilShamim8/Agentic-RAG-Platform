@@ -1,6 +1,6 @@
 """Config: CORS origins parse from a comma string, blanks dropped."""
 
-import os
+import pytest
 
 from apps.api.app.core.config import Settings
 
@@ -11,12 +11,20 @@ ENV = {
 }
 
 
-def test_cors_parse():
-    os.environ.update(ENV)
+def _apply(monkeypatch: pytest.MonkeyPatch) -> None:
+    # monkeypatch (not os.environ.update): the bare update leaked the
+    # throwaway DATABASE_URL into every later test in the same process
+    # (found 2026-12-22 while bisecting the golden-regression poisoning).
+    for key, value in ENV.items():
+        monkeypatch.setenv(key, value)
+
+
+def test_cors_parse(monkeypatch: pytest.MonkeyPatch):
+    _apply(monkeypatch)
     s = Settings(cors_origins="http://a:3000, http://b:3000 ,,")
     assert s.cors_origins_list == ["http://a:3000", "http://b:3000"]
 
 
-def test_default_cors():
-    os.environ.update(ENV)
+def test_default_cors(monkeypatch: pytest.MonkeyPatch):
+    _apply(monkeypatch)
     assert Settings(_env_file=None).cors_origins_list == ["http://localhost:3000"]
