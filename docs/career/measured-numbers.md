@@ -16,7 +16,7 @@
 | baseline_3_lexical | 0.580 | 0.400 | 0.486 | 0.486 | 0.486 | 1.000 | 0.420 |
 | baseline_4_hybrid | 0.880 | 0.686 | 0.943 | 0.900 | 0.943 | 1.000 | 0.100 |
 | baseline_5_hybrid_reranked | 0.880 | 0.686 | 0.943 | 0.900 | 0.943 | 1.000 | 0.100 |
-| baseline_6_agentic | 0.960 | 0.686 | 0.857 | 0.857 | 0.857 | 1.000 | 0.040 |
+| baseline_6_agentic | 0.960 | 0.686 | 0.943 | 0.900 | 0.943 | 1.000 | 0.040 |
 
 Source: `evals/reports/comparison.md` — regenerate with
 `make eval-compare` (DB stack required) or read the committed report.
@@ -29,7 +29,14 @@ Source: `evals/reports/comparison.md` — regenerate with
   the golden set does not separate them. Say that; do not claim a rerank
   lift that the artifacts do not show.
 - Agentic: behavior compliance **0.960** (best of all baselines) and the
-  lowest unexpected-failure rate (**0.040**), at Recall@k 0.857.
+  lowest unexpected-failure rate (**0.040**), at Recall@k 0.943.
+- Recall@k for the agentic baseline was **understated at 0.857** before
+  2026-12-22: the eval derived it from *citations* (a top-subset of what
+  the agent retrieved) instead of the agent's retrieved-chunk list. The
+  runner now counts retrieval truth (`AgentResult.retrieved_chunk_ids`);
+  agentic Recall@k is 0.943 — matching hybrid, with no recall penalty for
+  the agent loop. The prior "hybrid recalls better than agentic" claim
+  was a measurement artifact, not a retrieval finding.
 
 ## Smoke run (10 rows, mock provider, committed report)
 

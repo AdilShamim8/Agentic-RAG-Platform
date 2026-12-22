@@ -1,6 +1,6 @@
 # Evaluation Comparison
 
-Generated from 3 report(s) in `evals/reports/` (latest report per baseline wins).
+Generated from 8 report(s) in `evals/reports//` (latest report per baseline wins).
 
 - Provider mode: **mock**
 - Fixture corpus: `evals/datasets/corpus_fixtures.jsonl` (sha256 3ba617e36d8161b6)
@@ -15,7 +15,7 @@ Generated from 3 report(s) in `evals/reports/` (latest report per baseline wins)
 | baseline_3_lexical | 0.580 | 0.400 | 0.486 | 0.486 | 0.486 | 1.000 | 0.420 | 1 |
 | baseline_4_hybrid | 0.880 | 0.686 | 0.943 | 0.900 | 0.943 | 1.000 | 0.100 | 2 |
 | baseline_5_hybrid_reranked | 0.880 | 0.686 | 0.943 | 0.900 | 0.943 | 1.000 | 0.100 | 2 |
-| baseline_6_agentic | 0.960 | 0.686 | 0.857 | 0.857 | 0.857 | 1.000 | 0.040 | 4 |
+| baseline_6_agentic | 0.960 | 0.686 | 0.943 | 0.900 | 0.943 | 1.000 | 0.040 | 4 |
 
 ## Metric definitions
 

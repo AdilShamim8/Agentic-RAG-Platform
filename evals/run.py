@@ -281,7 +281,14 @@ async def run_one(row: dict, baseline: str) -> QueryResult:
             {"chunk_id": c.chunk_id, "document_id": c.document_id, "verified": c.verified}
             for c in agent_result.citations
         ]
-        retrieved_chunk_ids = [c["chunk_id"] for c in citations]
+        # Recall@k measures RETRIEVAL quality: count every chunk the agent
+        # retrieved, not only the chunks the citation builder chose to cite
+        # (citations are a subset — typically top-1 — so deriving recall
+        # from citations understated agentic Recall@k by construction; the
+        # 85.7% vs 94.3% hybrid-vs-agentic gap was partly a measurement
+        # artifact. AgentResult.retrieved_chunk_ids has always carried the
+        # true list.)
+        retrieved_chunk_ids = list(agent_result.retrieved_chunk_ids or [])
         cost = agent_result.cost_usd
     else:
         async with session_scope() as s:
