@@ -36,6 +36,7 @@ from pathlib import Path
 import typer
 
 from evals.fixtures import all_fixture_chunk_ids, corpus_hash
+from src.evaluation.manifest import build_run_manifest
 
 app = typer.Typer()
 
@@ -454,8 +455,14 @@ async def run_experiment(config: ExperimentConfig, fixture_chunk_ids: dict) -> d
     }
     summary = _summarize(results)
 
+    manifest = build_run_manifest(
+        dataset=config.dataset,
+        corpus="evals/datasets/corpus_fixtures.jsonl",
+        corpus_sha256=corpus_hash(),
+    )
     return {
         "experiment": config.name,
+        "manifest": manifest.to_dict(),
         "dataset": config.dataset,
         "dataset_sha256": hashlib.sha256(Path(config.dataset).read_bytes()).hexdigest()[:16],
         "corpus": "evals/datasets/corpus_fixtures.jsonl",
