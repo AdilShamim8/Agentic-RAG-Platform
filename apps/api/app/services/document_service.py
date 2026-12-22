@@ -17,7 +17,7 @@ import uuid
 from datetime import UTC, datetime
 
 from fastapi import HTTPException, UploadFile
-from sqlalchemy import func, select, text
+from sqlalchemy import delete, func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from apps.api.app.core.config import settings
@@ -178,6 +178,59 @@ async def ingest_bytes(
     )
     if existing is not None:
         return _to_out(existing)
+
+    # Same-title re-ingest with CHANGED content is an UPDATE, not a second
+    # copy: the old document's chunks stay fully searchable otherwise, and
+    # stale text remains reachable through both indexes (mission Phase 4,
+    # found live 2026-12-22 by the document-lifecycle integration test:
+    # re-ingesting v2 left v1's chunks dense+lexical-reachable). Supersede:
+    # bump version, record the version transition, replace chunks, and
+    # soft-delete the old document row.
+    prior = await session.scalar(
+        select(Document)
+        .where(
+            Document.title == title,
+            Document.deleted_at.is_(None),
+            Document.doc_type == content_type,
+        )
+        .order_by(Document.version.desc())
+        .limit(1)
+    )
+    if prior is not None:
+        new_version = prior.version + 1
+        prior.content_hash = digest
+        prior.version = new_version
+        prior.updated_at = datetime.now(UTC)
+        # Remove the old chunks so no stale text remains retrievable; the
+        # version history row (content hash chain) preserves provenance.
+        await session.execute(
+            delete(DocumentChunk).where(DocumentChunk.document_id == prior.id)
+        )
+        inserted = await index_chunks(document=prior, chunks=chunks, session=session)
+        if inserted == 0:
+            raise HTTPException(status_code=500, detail="Indexing produced no chunks")
+        await create_version_record(
+            document_id=prior.id,
+            version=new_version,
+            content_hash=digest,
+            change_summary="re-ingest superseded prior version",
+            created_by=uuid.UUID(user.id),
+            session=session,
+        )
+        session.add(
+            AuditLog(
+                actor_id=uuid.UUID(user.id),
+                action="document.update",
+                target=str(prior.id),
+                metadata_={
+                    "title": title,
+                    "chunks": inserted,
+                    "version": new_version,
+                    "department": department,
+                },
+            )
+        )
+        return _to_out(prior)
 
     doc = Document(
         id=uuid.uuid4(),
