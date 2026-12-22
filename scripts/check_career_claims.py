@@ -48,15 +48,20 @@ def parse_comparison(path: Path) -> dict[str, dict[str, float]]:
         if len(cells) < 8:
             continue
         name = cells[0]
+        # Cells may carry provenance after the value: "0.960 (n=50, 95% CI [0.865, 0.989])".
+        # The leading float is the measured value the career kit asserts against.
+        def _num(cell: str) -> float:
+            return float(cell.split("(")[0].strip())
+
         try:
             rows[name] = {
-                "behavior_compliance": float(cells[1]),
-                "pattern_faithfulness": float(cells[2]),
-                "recall_at_k": float(cells[3]),
-                "mrr": float(cells[4]),
-                "source_hit": float(cells[5]),
-                "verified_citations": float(cells[6]),
-                "unexpected_failures": float(cells[7]),
+                "behavior_compliance": _num(cells[1]),
+                "pattern_faithfulness": _num(cells[2]),
+                "recall_at_k": _num(cells[3]),
+                "mrr": _num(cells[4]),
+                "source_hit": _num(cells[5]),
+                "verified_citations": _num(cells[6]),
+                "unexpected_failures": _num(cells[7]),
             }
         except ValueError:
             continue
