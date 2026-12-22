@@ -115,6 +115,18 @@ def main(reports_dir: str = typer.Option("evals/reports", help="Reports director
             "docs/reviews/test_matrix.md.",
             "- A safe abstention/refusal on rows expecting content from unauthorized "
             "documents counts as compliant behavior, not as a retrieval miss.",
+            "- **Identical rows for hybrid and hybrid_reranked are expected in mock "
+            "mode**: the CI/mock environment runs the reranker in deterministic "
+            "test-passthrough mode (sort by incoming score), which is the identity "
+            "function over hybrid's already-sorted list — the committed artifacts "
+            "CANNOT separate the two; no rerank lift is claimed. The real "
+            "cross-encoder (BAAI/bge-reranker-v2-m3) is implemented but has never "
+            "been measured on this corpus in these artifacts.",
+            "- Agentic Recall@k counts the agent's retrieved chunks "
+            "(AgentResult.retrieved_chunk_ids), not its citations — corrected "
+            "2026-12-22; before that, recall derived from the citation subset read "
+            "0.857 vs the true 0.943 (hybrid parity). See "
+            "docs/research/retrieval-analysis.md.",
         ]
     )
 
